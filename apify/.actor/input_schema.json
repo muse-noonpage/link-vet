@@ -1,0 +1,19 @@
+{
+  "title": "LinkVet input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "githubUrl": {
+      "title": "GitHub repository URL",
+      "type": "string",
+      "description": "Public GitHub repo to vet, e.g. https://github.com/owner/repo. The repo archive is downloaded and static-scanned; nothing is executed.",
+      "editor": "textfield"
+    },
+    "files": {
+      "title": "Files to vet",
+      "type": "array",
+      "description": "Alternatively, paste file contents directly: [{name, content}]",
+      "editor": "json"
+    }
+  }
+}
