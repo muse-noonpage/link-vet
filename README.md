@@ -62,6 +62,39 @@ python3 skills/link-vet/scripts/audit_skill.py examples/benign-skill   # PASS
 python3 skills/link-vet/scripts/audit_skill.py examples/review-skill   # REVIEW
 ```
 
+## MCP server
+
+LinkVet also ships as an MCP server (`mcp/linkvet_mcp.py`), so your agent
+can vet a payload from inside the conversation, before adopting it.
+Zero dependencies (Python 3 standard library only), fully offline,
+nothing is executed. It speaks MCP over stdio (JSON-RPC 2.0).
+
+```bash
+python3 mcp/linkvet_mcp.py
+```
+
+MCP client config (stdio):
+
+```json
+{
+  "mcpServers": {
+    "link-vet": {
+      "command": "python3",
+      "args": ["/path/to/link-vet/mcp/linkvet_mcp.py"]
+    }
+  }
+}
+```
+
+Tools:
+
+- `vet_text` — static-scan provided file contents (`files: [{name, content}]`)
+  for risky patterns in a skill, MCP config, script or prompt pack
+- `vet_path` — static-scan a local directory or file path on this machine
+
+Both return a `BLOCK / REVIEW / PASS` verdict with `file:line` evidence.
+See [`mcp/README.md`](mcp/README.md) for details.
+
 ## Honest limits
 
 Deterministic pattern matching catches known-bad shapes; it does not prove
